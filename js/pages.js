@@ -1,7 +1,21 @@
 // การทำงานของแต่ละหน้า ชื่อตรงกับ data-page ใน <body>
 
 // ---------- ส่วนแสดงผลที่ใช้หลายหน้า ----------
-const cover = (b) => `<span class="cover c${b.category_id % 5}" aria-hidden="true"><b>${esc(b.title)}</b><i>${esc(b.author)}</i></span>`;
+/** ลายบนปก เลือกตามหมวดหมู่ (category_id หาร 5 เอาเศษ) */
+const ART = [
+  '<path d="M0 130 70 60 110 100 150 60 200 110M0 160 70 90 110 130 150 90 200 140"/>',
+  '<path d="M30 120 80 50 140 90 180 30M80 50 60 10M140 90 120 145"/><g class="fill"><circle cx="30" cy="120" r="9"/><circle cx="80" cy="50" r="13"/><circle cx="140" cy="90" r="10"/><circle cx="180" cy="30" r="7"/><circle cx="60" cy="10" r="6"/><circle cx="120" cy="145" r="6"/></g>',
+  '<path d="M0 60q25-24 50 0t50 0 50 0 50 0M0 90q25-24 50 0t50 0 50 0 50 0M0 120q25-24 50 0t50 0 50 0 50 0"/><circle class="fill" cx="150" cy="22" r="15"/>',
+  '<circle cx="100" cy="80" r="34"/><circle cx="100" cy="80" r="66"/><circle class="fill" cx="100" cy="80" r="12"/><circle class="fill" cx="134" cy="80" r="6"/><circle class="fill" cx="53" cy="34" r="8"/>',
+  '<path d="M20 150V80a30 30 0 0 1 60 0v70M120 150V80a30 30 0 0 1 60 0v70M0 150h200"/>',
+];
+const cover = (b) => `<span class="cover c${b.category_id % 5}" style="--k:${b.book_id % 3}" aria-hidden="true"><b>${esc(b.title)}</b>
+  <svg viewBox="0 0 200 160">${ART[b.category_id % 5]}</svg><i>${esc(b.author)}</i></span>`;
+/** ชั้นหนังสือหน้าแรก เล่มที่ถูกยืมแสดงเป็นช่องว่างพร้อมวันกำหนดคืน */
+const shelf = (books) => `<ul class="shelf" aria-label="หนังสือบนชั้น">${books.map((b, i) => `
+  <li style="--i:${i};--h:${[100, 86, 94, 80, 97][b.book_id % 5]}%"><a href="book.html?id=${b.book_id}" title="${esc(b.title)}"
+    class="spine ${b.due_date ? 'out' : `c${b.category_id % 5}`}" style="--k:${b.book_id % 3}"
+    aria-label="${esc(b.title)} ${b.due_date ? `ถูกยืม คืน ${thaiDate(b.due_date)}` : 'ว่าง'}"><span>${b.due_date ? `คืน ${thaiDate(b.due_date).slice(0, -5)}` : esc(b.title)}</span></a></li>`).join('')}</ul>`;
 const status = (b) => (b.due_date ? '<span class="tag busy">ถูกยืม</span>' : '<span class="tag free">ว่าง</span>');
 const bookList = (books) => `<ul class="books">${books.map((b) => `
   <li><a href="book.html?id=${b.book_id}">${cover(b)}
@@ -35,12 +49,12 @@ function loginForm(role, home) {
 
 const pages = {
   // ---------- ทุกคน ----------
-  index: () => start(null, async (user) => {
+  index: () => start(null, async () => {
     const books = await ask(db.rpc('list_books'));
     $('#total').textContent = books.length;
     $('#free').textContent = books.filter((b) => !b.due_date).length;
     $('#new-books').innerHTML = bookList(books.slice(0, 4));
-    $('#guest-only').hidden = Boolean(user);
+    if (books.length) $('#shelf').innerHTML = shelf(books.slice(0, 8));
   }),
 
   books: () => start(null, async () => {

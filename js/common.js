@@ -86,6 +86,7 @@ function drawHeader(user) {
       ? `<span class="who">${esc(user.full_name)}</span><button class="link" id="logout">ออกจากระบบ</button>`
       : '<a href="login.html">เข้าสู่ระบบ</a><a class="join-link" href="register.html">สมัครสมาชิก</a>'}</div></div>`;
   $('#logout')?.addEventListener('click', () => logout());
+  $('footer').innerHTML = `<div class="wrap"><p>ห้องสมุดวิทยาลัย</p>${user ? '' : '<a href="admin-login.html">เข้าสู่ระบบผู้ดูแล</a>'}</div>`;
 }
 
 // ---------- ฟอร์ม ----------

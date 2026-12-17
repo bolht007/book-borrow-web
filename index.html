@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>หน้าหลัก | ห้องสมุดวิทยาลัย</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;600&family=Trirong:wght@700&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="index">
@@ -12,27 +14,24 @@
 <header class="bar"></header>
 <main id="main" hidden>
   <section class="hero"><div class="wrap">
-    <h1>หาหนังสือที่<span class="nb">อยากอ่าน</span> <span class="nb">แล้วยืมได้เลย</span></h1>
-    <form class="search" action="books.html" role="search">
-      <label class="sr" for="q">ค้นหาหนังสือ</label>
-      <input id="q" name="q" type="search" placeholder="ชื่อหนังสือ ผู้แต่ง หรือรหัส">
-      <button>ค้นหา</button>
-    </form>
-    <p class="count">มีหนังสือ <b id="total">0</b> เล่ม ว่างให้ยืม <b id="free">0</b> เล่ม ยืมได้ครั้งละ <b>7</b> วัน</p>
+    <div class="intro">
+      <h1><span class="nb">หาเล่มที่อยากอ่าน</span> <span class="nb">แล้วยืมได้เลย</span></h1>
+      <form class="search" action="books.html" role="search">
+        <label class="sr" for="q">ค้นหาหนังสือ</label>
+        <input id="q" name="q" type="search" placeholder="ชื่อหนังสือ ผู้แต่ง หรือรหัส">
+        <button>ค้นหา</button>
+      </form>
+      <p class="count">มีหนังสือ <b id="total">0</b> เล่ม ว่างให้ยืม <b id="free">0</b> เล่ม ยืมได้ครั้งละ <b>7</b> วัน</p>
+    </div>
+    <div id="shelf"></div>
   </div></section>
   <section class="wrap">
     <div class="row"><h2>หนังสือมาใหม่</h2><a href="books.html">ดูทั้งหมด</a></div>
     <div id="new-books"></div>
-    <div id="guest-only" hidden>
-      <div class="join">
-        <div><h2>ยังไม่มีบัญชี</h2><p>สมัครครั้งเดียว ใช้ยืม คืน และดูประวัติได้</p></div>
-        <a class="button" href="register.html">สมัครสมาชิก</a>
-      </div>
-      <p class="center"><a href="admin-login.html">เข้าสู่ระบบผู้ดูแล</a></p>
-    </div>
   </section>
 </main>
 <p class="wrap loading" role="status">กำลังโหลดข้อมูล…</p>
+<footer></footer>
 <noscript><p class="wrap">ต้องเปิดใช้ JavaScript จึงจะใช้ระบบนี้ได้</p></noscript>
 <script src="js/supabase.js"></script>
 <script src="js/config.js"></script>
