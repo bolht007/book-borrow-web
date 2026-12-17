@@ -67,3 +67,6 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:14px 16p
 [hidden]{display:none!important}
 button[aria-busy=true]{opacity:.65;cursor:progress}
 .loading{margin-top:40px;color:var(--muted)}main:not([hidden])+.loading{display:none}
+.account .join-link{padding:8px 16px;border-radius:6px;background:var(--yellow);color:var(--ink);font-weight:600;white-space:nowrap}.account a{white-space:nowrap}
+.brand{white-space:nowrap}
+@media(max-width:420px){.bar .wrap{padding-inline:14px;column-gap:8px}.brand{font-size:15.5px;gap:7px}.brand img{width:24px;height:24px}.account{gap:9px;font-size:15px}.account .join-link{padding:7px 9px}}

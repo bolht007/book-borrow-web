@@ -84,7 +84,7 @@ function drawHeader(user) {
       `<a href="${href}"${href === here ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
     <div class="account">${user
       ? `<span class="who">${esc(user.full_name)}</span><button class="link" id="logout">ออกจากระบบ</button>`
-      : '<a href="login.html">เข้าสู่ระบบ</a>'}</div></div>`;
+      : '<a href="login.html">เข้าสู่ระบบ</a><a class="join-link" href="register.html">สมัครสมาชิก</a>'}</div></div>`;
   $('#logout')?.addEventListener('click', () => logout());
 }
 
