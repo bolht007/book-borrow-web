@@ -1,0 +1,13 @@
+<%- include('partials/head') %>
+<form class="wrap form" method="post" action="/register" novalidate>
+  <h1>สมัครสมาชิก</h1>
+  <% if (formError) { %><p class="flash warn" role="alert"><%= formError %></p><% } %>
+  <%- include('partials/field', { name: 'fullName', label: 'ชื่อ นามสกุล', auto: 'name', max: 100 }) %>
+  <%- include('partials/field', { name: 'phone', label: 'เบอร์โทรศัพท์', type: 'tel', auto: 'tel', max: 10, mode: 'numeric' }) %>
+  <%- include('partials/field', { name: 'username', label: 'ชื่อผู้ใช้', auto: 'username', max: 20 }) %>
+  <%- include('partials/field', { name: 'password', label: 'รหัสผ่าน (อย่างน้อย 8 ตัว)', type: 'password', auto: 'new-password', max: 72 }) %>
+  <%- include('partials/field', { name: 'confirm', label: 'ยืนยันรหัสผ่าน', type: 'password', auto: 'new-password', max: 72 }) %>
+  <button>สมัครสมาชิก</button>
+  <p>มีบัญชีแล้ว <a href="/login">เข้าสู่ระบบ</a></p>
+</form>
+<%- include('partials/foot') %>

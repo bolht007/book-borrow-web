@@ -1,0 +1,34 @@
+<%
+const nav = user?.role === 'admin'
+  ? [['/admin/borrowed', 'ถูกยืม'], ['/admin/members', 'สมาชิก'], ['/books', 'หนังสือ'], ['/admin/books/new', 'เพิ่มหนังสือ']]
+  : user ? [['/books', 'หนังสือ'], ['/loans', 'คืนหนังสือ'], ['/history', 'ประวัติ']]
+  : [['/', 'หน้าหลัก'], ['/books', 'หนังสือ']];
+%><!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | ห้องสมุดวิทยาลัย</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="28" height="28">ห้องสมุดวิทยาลัย</a>
+    <nav class="nav" aria-label="เมนูหลัก">
+      <% for (const [href, label] of nav) { %><a href="<%= href %>"<% if (path === href) { %> aria-current="page"<% } %>><%= label %></a><% } %>
+    </nav>
+    <div class="account">
+      <% if (user) { %>
+        <span class="who"><%= user.name %></span>
+        <form method="post" action="/logout"><button class="link">ออกจากระบบ</button></form>
+      <% } else { %>
+        <a href="/login">เข้าสู่ระบบ</a>
+      <% } %>
+    </div>
+  </div>
+</header>
+<main id="main">
+<% if (flash) { %><div class="wrap"><p class="flash <%= flash.type %>" role="status"><%= flash.text %></p></div><% } %>

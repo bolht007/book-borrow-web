@@ -1,0 +1,16 @@
+<%- include('partials/head') %>
+<section class="wrap">
+  <h1>หนังสือที่ถูกยืม</h1>
+  <% if (!loans.length) { %><p class="empty">ไม่มีหนังสือที่ถูกยืมอยู่</p><% } else { %>
+  <table>
+    <thead><tr><th>หนังสือ</th><th>ผู้ยืม</th><th>เบอร์โทร</th><th>วันที่ยืม</th><th>กำหนดคืน</th></tr></thead>
+    <tbody><% for (const l of loans) { %><tr>
+      <td><strong><%= l.title %></strong></td>
+      <td data-l="ผู้ยืม"><%= l.full_name %></td>
+      <td data-l="เบอร์โทร"><%= l.phone %></td>
+      <td data-l="วันที่ยืม"><%= thaiDate(l.borrow_date) %></td>
+      <td data-l="กำหนดคืน"><%= thaiDate(l.due_date) %> <% if (l.due_date < today) { %><span class="tag busy">เกินกำหนด</span><% } %></td>
+    </tr><% } %></tbody>
+  </table><% } %>
+</section>
+<%- include('partials/foot') %>

@@ -1,0 +1,15 @@
+<%- include('partials/head') %>
+<section class="wrap">
+  <h1>ประวัติการยืมคืน</h1>
+  <% if (!loans.length) { %><p class="empty">ยังไม่มีประวัติการยืม</p><% } else { %>
+  <table>
+    <thead><tr><th>หนังสือ</th><th>วันที่ยืม</th><th>กำหนดคืน</th><th>วันที่คืน</th></tr></thead>
+    <tbody><% for (const l of loans) { %><tr>
+      <td><strong><%= l.title %></strong></td>
+      <td data-l="วันที่ยืม"><%= thaiDate(l.borrow_date) %></td>
+      <td data-l="กำหนดคืน"><%= thaiDate(l.due_date) %></td>
+      <td data-l="วันที่คืน"><% if (l.return_date) { %><%= thaiDate(l.return_date) %> <span class="tag free">คืนแล้ว</span><% } else { %><span class="tag busy">ยังไม่คืน</span><% } %></td>
+    </tr><% } %></tbody>
+  </table><% } %>
+</section>
+<%- include('partials/foot') %>

@@ -1,0 +1,19 @@
+<%- include('partials/head') %>
+<form class="wrap form" method="post" action="/admin/books" novalidate>
+  <h1>เพิ่มหนังสือ</h1>
+  <% if (formError) { %><p class="flash warn" role="alert"><%= formError %></p><% } %>
+  <%- include('partials/field', { name: 'code', label: 'รหัสหนังสือ', max: 13 }) %>
+  <%- include('partials/field', { name: 'title', label: 'ชื่อหนังสือ', max: 150 }) %>
+  <%- include('partials/field', { name: 'author', label: 'ผู้แต่ง', max: 100 }) %>
+  <%- include('partials/field', { name: 'year', label: 'ปีที่พิมพ์ (พ.ศ.)', max: 4, mode: 'numeric' }) %>
+  <div class="field">
+    <label for="categoryId">หมวดหมู่</label>
+    <select id="categoryId" name="categoryId" <% if (errors.categoryId) { %>aria-invalid="true" aria-describedby="categoryId-error"<% } %>>
+      <option value="">เลือกหมวดหมู่</option>
+      <% for (const c of categories) { %><option value="<%= c.category_id %>" <%= values.categoryId === c.category_id ? 'selected' : '' %>><%= c.category_name %></option><% } %>
+    </select>
+    <% if (errors.categoryId) { %><p class="error" id="categoryId-error"><%= errors.categoryId %></p><% } %>
+  </div>
+  <button>บันทึกหนังสือ</button>
+</form>
+<%- include('partials/foot') %>

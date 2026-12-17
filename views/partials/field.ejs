@@ -1,0 +1,10 @@
+<%# ช่องกรอก: name, label และค่าเสริม type, hint, auto, max, mode %>
+<div class="field">
+  <label for="<%= name %>"><%= label %></label>
+  <input id="<%= name %>" name="<%= name %>" type="<%= locals.type || 'text' %>"
+    value="<%= locals.type === 'password' ? '' : (values[name] || '') %>"
+    <% if (locals.max) { %>maxlength="<%= max %>"<% } %> <% if (locals.mode) { %>inputmode="<%= mode %>"<% } %>
+    autocomplete="<%= locals.auto || 'off' %>"
+    <% if (errors[name]) { %>aria-invalid="true" aria-describedby="<%= name %>-error"<% } %>>
+  <% if (errors[name]) { %><p class="error" id="<%= name %>-error"><%= errors[name] %></p><% } %>
+</div>

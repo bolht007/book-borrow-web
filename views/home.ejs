@@ -1,0 +1,22 @@
+<%- include('partials/head') %>
+<section class="hero"><div class="wrap">
+  <h1>หาหนังสือที่<span class="nb">อยากอ่าน</span> <span class="nb">แล้วยืมได้เลย</span></h1>
+  <form class="search" action="/books" role="search">
+    <label class="sr" for="q">ค้นหาหนังสือ</label>
+    <input id="q" name="q" type="search" placeholder="ชื่อหนังสือ ผู้แต่ง หรือรหัส">
+    <button>ค้นหา</button>
+  </form>
+  <p class="count">มีหนังสือ <b><%= books.length %></b> เล่ม ว่างให้ยืม <b><%= free %></b> เล่ม ยืมได้ครั้งละ <b><%= LOAN_DAYS %></b> วัน</p>
+</div></section>
+<section class="wrap">
+  <div class="row"><h2>หนังสือมาใหม่</h2><a href="/books">ดูทั้งหมด</a></div>
+  <%- include('partials/books', { list: books.slice(0, 4) }) %>
+  <% if (!user) { %>
+  <div class="join">
+    <div><h2>ยังไม่มีบัญชี</h2><p>สมัครครั้งเดียว ใช้ยืม คืน และดูประวัติได้</p></div>
+    <a class="button" href="/register">สมัครสมาชิก</a>
+  </div>
+  <p class="center"><a href="/admin/login">เข้าสู่ระบบผู้ดูแล</a></p>
+  <% } %>
+</section>
+<%- include('partials/foot') %>

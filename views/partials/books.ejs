@@ -1,0 +1,13 @@
+<ul class="books">
+  <% for (const book of list) { %>
+  <li><a href="/books/<%= book.book_id %>">
+    <%- include('cover', { book }) %>
+    <span class="info">
+      <strong><%= book.title %></strong>
+      <span class="muted"><%= book.author %></span>
+      <% if (book.borrower_id) { %><span><span class="tag busy">ถูกยืม</span> <small>คืน <%= thaiDate(book.due_date) %></small></span>
+      <% } else { %><span><span class="tag free">ว่าง</span></span><% } %>
+    </span>
+  </a></li>
+  <% } %>
+</ul>

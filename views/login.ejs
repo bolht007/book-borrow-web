@@ -1,0 +1,10 @@
+<%- include('partials/head') %>
+<form class="wrap form" method="post" action="<%= isAdmin ? '/admin/login' : '/login' %>" novalidate>
+  <h1><%= title %></h1>
+  <% if (formError) { %><p class="flash warn" role="alert"><%= formError %></p><% } %>
+  <%- include('partials/field', { name: 'username', label: 'ชื่อผู้ใช้', auto: 'username', max: 20 }) %>
+  <%- include('partials/field', { name: 'password', label: 'รหัสผ่าน', type: 'password', auto: 'current-password', max: 72 }) %>
+  <button>เข้าสู่ระบบ</button>
+  <% if (!isAdmin) { %><p>ยังไม่มีบัญชี <a href="/register">สมัครสมาชิก</a></p><% } %>
+</form>
+<%- include('partials/foot') %>

@@ -1,0 +1,16 @@
+<%- include('partials/head') %>
+<section class="wrap">
+  <h1>ข้อมูลสมาชิก</h1>
+  <table>
+    <thead><tr><th>ชื่อ นามสกุล</th><th>รหัส</th><th>ชื่อผู้ใช้</th><th>เบอร์โทร</th><th>วันที่สมัคร</th><th>กำลังยืม</th></tr></thead>
+    <tbody><% for (const m of members) { %><tr>
+      <td><strong><%= m.full_name %></strong></td>
+      <td data-l="รหัส"><%= m.member_id %></td>
+      <td data-l="ชื่อผู้ใช้"><%= m.username %></td>
+      <td data-l="เบอร์โทร"><%= m.phone %></td>
+      <td data-l="วันที่สมัคร"><%= thaiDate(m.created_at) %></td>
+      <td data-l="กำลังยืม"><%= m.open_loans %> เล่ม</td>
+    </tr><% } %></tbody>
+  </table>
+</section>
+<%- include('partials/foot') %>

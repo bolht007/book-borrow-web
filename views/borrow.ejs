@@ -1,0 +1,26 @@
+<%- include('partials/head') %>
+<section class="wrap detail">
+  <%- include('partials/cover', { book }) %>
+  <div>
+    <h1><%= book.title %></h1>
+    <p><% if (book.borrower_id) { %><span class="tag busy">ถูกยืม</span><% } else { %><span class="tag free">ว่าง</span><% } %></p>
+    <dl>
+      <dt>ผู้แต่ง</dt><dd><%= book.author %></dd>
+      <dt>รหัสหนังสือ</dt><dd><%= book.book_code %></dd>
+      <dt>หมวดหมู่</dt><dd><%= book.category_name %></dd>
+      <dt>ปีที่พิมพ์</dt><dd>พ.ศ. <%= book.publish_year %></dd>
+      <% if (book.borrower_id) { %><dt>กำหนดคืน</dt><dd><%= thaiDate(book.due_date) %></dd>
+      <% } else if (user?.role === 'member') { %>
+      <dt>ผู้ยืม</dt><dd><%= user.name %></dd>
+      <dt>วันที่ยืม</dt><dd><%= thaiDate(today) %></dd>
+      <dt>กำหนดคืน</dt><dd><%= thaiDate(due) %></dd><% } %>
+    </dl>
+    <% if (user?.role === 'member') { %>
+      <% if (!book.borrower_id) { %>
+        <form method="post" action="/books/<%= book.book_id %>/borrow"><button>ยืนยันการยืม</button></form>
+      <% } else if (book.borrower_id === user.id) { %><a class="button" href="/loans">คุณยืมเล่มนี้อยู่ ไปหน้าคืน</a>
+      <% } else { %><button disabled>ถูกยืมไปแล้ว</button><% } %>
+    <% } else if (!user) { %><a class="button" href="/login">เข้าสู่ระบบเพื่อยืม</a><% } %>
+  </div>
+</section>
+<%- include('partials/foot') %>

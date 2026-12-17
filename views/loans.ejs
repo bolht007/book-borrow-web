@@ -1,0 +1,15 @@
+<%- include('partials/head') %>
+<section class="wrap">
+  <h1>คืนหนังสือ</h1>
+  <% if (!loans.length) { %><p class="empty">ไม่มีหนังสือที่ต้องคืน <a href="/books">เลือกหนังสือที่จะยืม</a></p><% } else { %>
+  <table>
+    <thead><tr><th>หนังสือ</th><th>วันที่ยืม</th><th>กำหนดคืน</th><th><span class="sr">คืน</span></th></tr></thead>
+    <tbody><% for (const l of loans) { %><tr>
+      <td><strong><%= l.title %></strong></td>
+      <td data-l="วันที่ยืม"><%= thaiDate(l.borrow_date) %></td>
+      <td data-l="กำหนดคืน"><%= thaiDate(l.due_date) %> <% if (l.due_date < today) { %><span class="tag busy">เกินกำหนด</span><% } %></td>
+      <td><form method="post" action="/loans/<%= l.borrow_id %>/return"><button aria-label="คืน <%= l.title %>">คืนเล่มนี้</button></form></td>
+    </tr><% } %></tbody>
+  </table><% } %>
+</section>
+<%- include('partials/foot') %>

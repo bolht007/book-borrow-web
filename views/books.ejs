@@ -1,0 +1,13 @@
+<%- include('partials/head') %>
+<section class="wrap">
+  <h1>รายการหนังสือ</h1>
+  <form class="search" action="/books" role="search">
+    <label class="sr" for="q">ค้นหาหนังสือ</label>
+    <input id="q" name="q" type="search" value="<%= q %>" placeholder="ชื่อหนังสือ ผู้แต่ง หรือรหัส">
+    <button>ค้นหา</button>
+  </form>
+  <% if (q) { %><p>พบ <%= books.length %> เล่มจากคำว่า "<%= q %>" <a href="/books">ดูทั้งหมด</a></p><% } %>
+  <% if (books.length) { %><%- include('partials/books', { list: books }) %>
+  <% } else { %><p class="empty">ไม่พบหนังสือที่ค้นหา ลองใช้คำที่สั้นลง</p><% } %>
+</section>
+<%- include('partials/foot') %>
