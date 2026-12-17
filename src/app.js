@@ -21,7 +21,7 @@ function createApp(db) {
   app.use(express.static(path.join(__dirname, '..', 'public')));
   app.use(express.urlencoded({ extended: false, limit: '20kb' }));
   app.use(session({
-    name: 'library.sid',
+    name: db.name === 'SQLite' ? 'library.sid' : 'library.pg.sid', // เปิดสองแบบพร้อมกันได้
     secret: process.env.SESSION_SECRET || randomBytes(32).toString('hex'),
     resave: false,
     saveUninitialized: false,
@@ -54,20 +54,23 @@ function createApp(db) {
     res.redirect(role === 'admin' ? '/admin/borrowed' : '/books');
   };
 
+  /** รหัสใน URL ต้องเป็นเลขจำนวนเต็ม อย่างอื่นให้เป็น 0 ซึ่งไม่มีในตาราง */
+  const idOf = (req) => (/^\d{1,9}$/.test(req.params.id) ? Number(req.params.id) : 0);
+
   /** ตรวจฟอร์ม แล้วทำงาน ถ้าผิดให้แสดงฟอร์มเดิมพร้อมค่าที่กรอกและข้อความเตือน */
-  const submit = (view, check, locals, action) => (req, res, next) => {
-    const { values, errors } = check(req.body ?? {});
-    const again = (extra) => res.status(422).render(view, { ...locals(), values, errors, ...extra });
+  const submit = (view, check, locals, action) => async (req, res, next) => {
+    const { values, errors } = await check(req.body ?? {});
+    const again = async (extra) => res.status(422).render(view, { ...await locals(), values, errors, ...extra });
     if (Object.keys(errors).length) return again();
     try {
-      action(req, res, values, next);
+      await action(req, res, values, next);
     } catch (e) {
       if (!(e instanceof AppError)) throw e;
-      again({ formError: e.message });
+      await again({ formError: e.message });
     }
   };
-  const signIn = (role, home) => (req, res, values, next) => {
-    const user = db.login(values.username, values.password, role);
+  const signIn = (role, home) => async (req, res, values, next) => {
+    const user = await db.login(values.username, values.password, role);
     // เปลี่ยน session ID หลังเข้าสู่ระบบ ป้องกัน Session Fixation
     req.session.regenerate((err) => {
       if (err) return next(err);
@@ -77,15 +80,15 @@ function createApp(db) {
   };
 
   // ---------- หน้าหลักและบัญชี ----------
-  app.get('/', (req, res) => {
-    const books = db.books();
+  app.get('/', async (req, res) => {
+    const books = await db.books();
     res.render('home', { title: 'หน้าหลัก', books, free: books.filter((b) => !b.borrower_id).length, LOAN_DAYS });
   });
 
   const registerPage = () => ({ title: 'สมัครสมาชิก' });
   app.get('/register', guest, (req, res) => res.render('register', registerPage()));
-  app.post('/register', submit('register', registerForm, registerPage, (req, res, v) => {
-    db.addMember(v);
+  app.post('/register', submit('register', registerForm, registerPage, async (req, res, v) => {
+    await db.addMember(v);
     req.session.flash = { type: 'ok', text: 'สมัครสมาชิกสำเร็จ เข้าสู่ระบบได้เลย' };
     res.redirect('/login');
   }));
@@ -98,20 +101,20 @@ function createApp(db) {
   app.post('/logout', (req, res, next) => req.session.destroy((err) => (err ? next(err) : res.redirect('/'))));
 
   // ---------- สมาชิก ----------
-  app.get('/books', (req, res) => {
+  app.get('/books', async (req, res) => {
     const q = String(req.query.q ?? '').trim().slice(0, 100);
-    res.render('books', { title: 'รายการหนังสือ', q, books: db.books(q) });
+    res.render('books', { title: 'รายการหนังสือ', q, books: await db.books(q) });
   });
-  app.get('/books/:id', (req, res, next) => {
-    const book = db.book(Number(req.params.id));
+  app.get('/books/:id', async (req, res, next) => {
+    const book = await db.book(idOf(req));
     if (!book) return next();
     res.render('borrow', { title: 'ยืมหนังสือ', book, due: today(LOAN_DAYS) });
   });
-  app.post('/books/:id/borrow', member, (req, res, next) => {
-    const book = db.book(Number(req.params.id));
+  app.post('/books/:id/borrow', member, async (req, res, next) => {
+    const book = await db.book(idOf(req));
     if (!book) return next();
     try {
-      const due = db.borrow(req.session.user.id, book.book_id);
+      const due = await db.borrow(req.session.user.id, book.book_id);
       req.session.flash = { type: 'ok', text: `ยืม "${book.title}" แล้ว กำหนดคืน ${thaiDate(due)}` };
       res.redirect('/loans');
     } catch (e) {
@@ -120,11 +123,11 @@ function createApp(db) {
       res.redirect(`/books/${book.book_id}`);
     }
   });
-  app.get('/loans', member, (req, res) =>
-    res.render('loans', { title: 'คืนหนังสือ', loans: db.openLoans(req.session.user.id) }));
-  app.post('/loans/:id/return', member, (req, res) => {
+  app.get('/loans', member, async (req, res) =>
+    res.render('loans', { title: 'คืนหนังสือ', loans: await db.openLoans(req.session.user.id) }));
+  app.post('/loans/:id/return', member, async (req, res) => {
     try {
-      db.returnBook(req.session.user.id, Number(req.params.id));
+      await db.returnBook(req.session.user.id, idOf(req));
       req.session.flash = { type: 'ok', text: 'คืนหนังสือแล้ว' };
     } catch (e) {
       if (!(e instanceof AppError)) throw e;
@@ -132,20 +135,20 @@ function createApp(db) {
     }
     res.redirect('/loans');
   });
-  app.get('/history', member, (req, res) =>
-    res.render('history', { title: 'ประวัติการยืมคืน', loans: db.history(req.session.user.id) }));
+  app.get('/history', member, async (req, res) =>
+    res.render('history', { title: 'ประวัติการยืมคืน', loans: await db.history(req.session.user.id) }));
 
   // ---------- ผู้ดูแลระบบ ----------
   app.get('/admin', admin, (req, res) => res.redirect('/admin/borrowed'));
-  app.get('/admin/borrowed', admin, (req, res) =>
-    res.render('admin-borrowed', { title: 'หนังสือที่ถูกยืม', loans: db.borrowed() }));
-  app.get('/admin/members', admin, (req, res) =>
-    res.render('admin-members', { title: 'ข้อมูลสมาชิก', members: db.members() }));
-  const addPage = () => ({ title: 'เพิ่มหนังสือ', categories: db.categories() });
-  app.get('/admin/books/new', admin, (req, res) => res.render('admin-book-new', addPage()));
+  app.get('/admin/borrowed', admin, async (req, res) =>
+    res.render('admin-borrowed', { title: 'หนังสือที่ถูกยืม', loans: await db.borrowed() }));
+  app.get('/admin/members', admin, async (req, res) =>
+    res.render('admin-members', { title: 'ข้อมูลสมาชิก', members: await db.members() }));
+  const addPage = async () => ({ title: 'เพิ่มหนังสือ', categories: await db.categories() });
+  app.get('/admin/books/new', admin, async (req, res) => res.render('admin-book-new', await addPage()));
   app.post('/admin/books', admin, submit('admin-book-new',
-    (body) => bookForm(body, db.categories()), addPage, (req, res, v) => {
-      db.addBook(v);
+    async (body) => bookForm(body, await db.categories()), addPage, async (req, res, v) => {
+      await db.addBook(v);
       req.session.flash = { type: 'ok', text: `เพิ่ม "${v.title}" แล้ว` };
       res.redirect('/books');
     }));

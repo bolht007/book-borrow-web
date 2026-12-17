@@ -15,5 +15,7 @@ services:
         value: 0.0.0.0
       - key: TZ # ให้วันที่ยืมและคืนตรงกับเวลาไทย
         value: Asia/Bangkok
+      - key: DATABASE_URL # วาง Session pooler string ของ Supabase ตอนสร้าง
+        sync: false
       - key: SESSION_SECRET
         generateValue: true
