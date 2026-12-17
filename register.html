@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>สมัครสมาชิก | ห้องสมุดวิทยาลัย</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="register">
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<header class="bar"></header>
+<main id="main" hidden>
+  <form class="wrap form" method="post" novalidate>
+    <h1>สมัครสมาชิก</h1>
+    <div class="field">
+      <label for="full_name">ชื่อ นามสกุล</label>
+      <input id="full_name" name="full_name" type="text" autocomplete="name" maxlength="100">
+    </div>
+    <div class="field">
+      <label for="phone">เบอร์โทรศัพท์</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="10" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label for="email">อีเมล</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="100">
+    </div>
+    <div class="field">
+      <label for="password">รหัสผ่าน (อย่างน้อย 8 ตัว)</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" maxlength="72">
+    </div>
+    <div class="field">
+      <label for="confirm">ยืนยันรหัสผ่าน</label>
+      <input id="confirm" name="confirm" type="password" autocomplete="new-password" maxlength="72">
+    </div>
+    <button>สมัครสมาชิก</button>
+    <p>มีบัญชีแล้ว <a href="login.html">เข้าสู่ระบบ</a></p>
+  </form>
+</main>
+<p class="wrap loading" role="status">กำลังโหลดข้อมูล…</p>
+<noscript><p class="wrap">ต้องเปิดใช้ JavaScript จึงจะใช้ระบบนี้ได้</p></noscript>
+<script src="js/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

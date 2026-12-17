@@ -1,53 +1,39 @@
 # ระบบการยืมคืนหนังสือ (Web Application)
 
-Node.js + Express + EJS ใช้ฐานข้อมูลได้สองแบบ: SQLite (ค่าเริ่มต้น) และ Supabase (PostgreSQL)
+เปิดใช้งาน: https://bolht007.github.io/book-borrow-web/
 
-## วิธีเปิด
+- **หน้าเว็บ:** HTML, CSS, JavaScript เปิดบน GitHub Pages
+- **ฐานข้อมูลและบัญชีผู้ใช้:** Supabase (PostgreSQL)
 
-ต้องมี Node.js รุ่น 22.13 ขึ้นไป
+## ตั้งค่าครั้งแรก
 
-1. ดับเบิลคลิก `start.bat` แล้วเบราว์เซอร์จะเปิด http://localhost:3000 ให้เอง
-2. ปิดระบบโดยปิดหน้าต่างสีดำ
+1. Supabase > **SQL Editor** วางทั้งไฟล์ [`supabase/setup.sql`](supabase/setup.sql) แล้วกด **Run**
+2. Supabase > **Authentication** > **Sign In / Providers** > **Email** ปิด **Confirm email** แล้วบันทึก
+3. สมัครสมาชิกผ่านหน้าเว็บด้วยบัญชีที่จะให้เป็นผู้ดูแล
+4. SQL Editor วาง [`supabase/make-admin.sql`](supabase/make-admin.sql) เปลี่ยนเป็นอีเมลที่สมัคร แล้วกด **Run**
 
-หรือพิมพ์ `npm start` ในโฟลเดอร์นี้
-
-## เปิดแบบ Supabase
-
-1. สร้างโปรเจกต์ใหม่ที่ https://supabase.com ตั้งรหัสผ่านฐานข้อมูลเป็นตัวอักษรอังกฤษกับตัวเลข
-2. กดปุ่ม **Connect** เลือก **Session pooler** แล้วคัดลอก connection string
-3. ดับเบิลคลิก `start-supabase.bat` วางข้อความหลัง `DATABASE_URL=` แทน `[YOUR-PASSWORD]` ด้วยรหัสผ่าน บันทึกแล้วปิด Notepad
-4. ระบบเปิดที่ http://localhost:3001 และสร้างตารางกับข้อมูลตัวอย่างให้เองครั้งแรก
-
-ใช้ Session pooler เพราะแบบ Direct connection ใช้ IPv6 ซึ่งหลายเครือข่ายรวมถึง Render ต่อไม่ได้
-
-รหัสเชื่อมต่ออยู่ในไฟล์ `.env` ซึ่งไม่ขึ้น GitHub ห้ามส่งให้ใคร ข้อมูลของสองแบบแยกจากกัน
-
-## เปิดออนไลน์ด้วย Render
-
-เข้า https://render.com/deploy?repo=https://github.com/bolht007/book-borrow-web แล้วเข้าสู่ระบบด้วย GitHub ค่าทั้งหมดอยู่ใน `render.yaml`
-
-ใส่ connection string ของ Supabase ในช่อง `DATABASE_URL` ข้อมูลจะอยู่ถาวร ถ้าไม่มีค่านี้ระบบจะใช้ SQLite ซึ่งข้อมูลหายเมื่อ Render แบบฟรีเริ่มระบบใหม่
-
-ไม่ควรกรอกข้อมูลจริง เพราะรหัสของบัญชีตัวอย่างเปิดเผยอยู่ด้านล่าง
-
-## บัญชีตัวอย่าง
-
-| สิทธิ์ | ชื่อผู้ใช้ | รหัสผ่าน | หน้าเข้าสู่ระบบ |
-|---|---|---|---|
-| สมาชิก | somchai, suda, anan | test1234 | /login |
-| ผู้ดูแล | admin | admin1234 | /admin/login |
-
-เป็นรหัสสำหรับสาธิตเท่านั้น ต้องเปลี่ยนก่อนใช้งานจริง
+ต้องทำข้อ 1 ก่อนสมัครสมาชิก เพราะข้อมูลสมาชิกถูกเพิ่มโดยคำสั่งในไฟล์นั้น
 
 ## โครงสร้าง
 
-- `src/schema.sql` คำสั่งสร้างตารางของ SQLite
-- `src/schema.postgres.sql` คำสั่งสร้างตารางของ Supabase
-- `src/sqlite.js`, `src/postgres.js` ตัวเชื่อมฐานข้อมูลแต่ละแบบ
-- `src/db.js` คำสั่ง SQL ทั้งหมดและข้อมูลตัวอย่าง
-- `src/validate.js` ตรวจข้อมูลที่กรอก
-- `src/app.js` เส้นทาง (route) และสิทธิ์การเข้าถึง
-- `views/` หน้าเว็บ, `public/` CSS และ JavaScript ฝั่งเบราว์เซอร์
-- `test/` ชุดทดสอบ รันด้วย `npm test`
+| ไฟล์ | หน้าที่ |
+|---|---|
+| `*.html` | หน้าเว็บ ไฟล์ละหนึ่งหน้า |
+| `js/config.js` | ที่อยู่ Supabase และ publishable key |
+| `js/common.js` | เชื่อมต่อฐานข้อมูล เมนู ข้อความแจ้ง ตรวจฟอร์ม |
+| `js/pages.js` | การทำงานของแต่ละหน้า |
+| `js/supabase.js` | ไลบรารี supabase-js 2.120.1 |
+| `supabase/setup.sql` | ตาราง ฟังก์ชัน สิทธิ์ (RLS) และข้อมูลตัวอย่าง |
+| `supabase/reset.sql` | ลบทุกอย่างเพื่อเริ่มใหม่ |
+| `docs/` | เอกสารประกอบและ ER Diagram |
+| `backup-sqlite/` | แบบสำรอง ใช้ในเครื่องได้โดยไม่ต้องมีเน็ต |
 
-ข้อมูลแบบ SQLite เก็บใน `data/library.db` ถ้าต้องการเริ่มใหม่ ให้ปิดระบบแล้วลบโฟลเดอร์ `data`
+## ความปลอดภัย
+
+publishable key อยู่ในหน้าเว็บได้ เพราะสิทธิ์ถูกคุมในฐานข้อมูลด้วย Row Level Security: สมาชิกเห็นเฉพาะข้อมูลของตัวเอง ผู้ดูแลเห็นทั้งหมด และการยืมคืนต้องผ่านฟังก์ชัน `borrow_book` กับ `return_book`
+
+ห้ามใส่ secret key หรือรหัสผ่านฐานข้อมูลในไฟล์ใดๆ ของโปรเจกต์นี้
+
+## ใช้กับ Vercel
+
+นำเข้า repo นี้ใน Vercel เลือก Framework Preset เป็น **Other** แล้วกด Deploy ได้เลย ไม่ต้องตั้งค่าเพิ่ม

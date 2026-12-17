@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>เพิ่มหนังสือ | ห้องสมุดวิทยาลัย</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin-add-book">
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<header class="bar"></header>
+<main id="main" hidden>
+  <form class="wrap form" method="post" novalidate>
+    <h1>เพิ่มหนังสือ</h1>
+    <div class="field">
+      <label for="book_code">รหัสหนังสือ</label>
+      <input id="book_code" name="book_code" type="text" autocomplete="off" maxlength="13">
+    </div>
+    <div class="field">
+      <label for="title">ชื่อหนังสือ</label>
+      <input id="title" name="title" type="text" autocomplete="off" maxlength="150">
+    </div>
+    <div class="field">
+      <label for="author">ผู้แต่ง</label>
+      <input id="author" name="author" type="text" autocomplete="off" maxlength="100">
+    </div>
+    <div class="field">
+      <label for="publish_year">ปีที่พิมพ์ (พ.ศ.)</label>
+      <input id="publish_year" name="publish_year" type="text" autocomplete="off" maxlength="4" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label for="category_id">หมวดหมู่</label>
+      <select id="category_id" name="category_id"><option value="">เลือกหมวดหมู่</option></select>
+    </div>
+    <button>บันทึกหนังสือ</button>
+  </form>
+</main>
+<p class="wrap loading" role="status">กำลังโหลดข้อมูล…</p>
+<noscript><p class="wrap">ต้องเปิดใช้ JavaScript จึงจะใช้ระบบนี้ได้</p></noscript>
+<script src="js/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

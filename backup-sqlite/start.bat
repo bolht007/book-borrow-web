@@ -6,7 +6,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-if not exist node_modules\pg call npm install --omit=dev
+if not exist node_modules call npm install
 start "" /b cmd /c "ping -n 3 127.0.0.1 >nul & start http://localhost:3000"
 node --disable-warning=ExperimentalWarning server.js
 pause
