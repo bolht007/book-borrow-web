@@ -1,0 +1,19 @@
+# ไฟล์ตั้งค่าสำหรับ Render (Blueprint)
+services:
+  - type: web
+    name: book-borrow-web
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_VERSION
+        value: 24.16.0
+      - key: HOST
+        value: 0.0.0.0
+      - key: TZ # ให้วันที่ยืมและคืนตรงกับเวลาไทย
+        value: Asia/Bangkok
+      - key: SESSION_SECRET
+        generateValue: true

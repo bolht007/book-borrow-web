@@ -17,6 +17,7 @@ function createApp(db) {
   app.set('view engine', 'ejs');
   app.set('views', path.join(__dirname, '..', 'views'));
   app.disable('x-powered-by');
+  if (process.env.RENDER) app.set('trust proxy', 1); // บน Render มี HTTPS อยู่หน้าเซิร์ฟเวอร์
   app.use(express.static(path.join(__dirname, '..', 'public')));
   app.use(express.urlencoded({ extended: false, limit: '20kb' }));
   app.use(session({
@@ -24,7 +25,7 @@ function createApp(db) {
     secret: process.env.SESSION_SECRET || randomBytes(32).toString('hex'),
     resave: false,
     saveUninitialized: false,
-    cookie: { httpOnly: true, sameSite: 'strict', maxAge: 2 * 60 * 60 * 1000 },
+    cookie: { httpOnly: true, sameSite: 'strict', secure: 'auto', maxAge: 2 * 60 * 60 * 1000 },
   }));
 
   // ค่าที่ทุกหน้าใช้ร่วมกัน
